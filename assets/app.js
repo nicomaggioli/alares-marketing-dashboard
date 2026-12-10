@@ -144,7 +144,7 @@ function seoTiles(seo, feed) {
   const w = seo && seo.weekly && seo.weekly[seo.weekly.length - 1];
   const ix = seo && seo.indexing;
   const latest = (feed || []).slice().sort((a, b) => b.date - a.date)[0];
-  return `<a class="tile" href="seo.html"><span class="label">Google clicks</span><div class="n">${w ? w.clicks : '–'}</div><div class="d">${w ? `${w.impressions.toLocaleString('en-US')} appearances · week of ${esc(w.week)}` : 'No SEO data yet'}</div></a>
+  return `<a class="tile" href="seo.html"><span class="label">Google clicks</span><div class="n">${w ? w.clicks : '–'}</div><div class="d">${w ? `${Number(w.impressions || 0).toLocaleString('en-US')} appearances · week of ${esc(w.week)}` : 'No SEO data yet'}</div></a>
         <a class="tile" href="seo.html"><span class="label">Pages on Google</span><div class="n">${ix ? ix.indexed : '–'}<small>${ix ? ` / ${ix.sitemap_pages}` : ''}</small></div><div class="d">${ix ? `Indexed as of ${esc(fmt(parseDate(ix.as_of)))}` : ''}</div></a>
         <a class="tile" href="content.html"><span class="label">Latest blog post</span><div class="n" style="font-size:24px;padding-top:6px">${latest ? esc(fmtLong(latest.date)) : 'None'}</div><div class="d">${latest ? esc(latest.title) : ''}</div></a>`;
 }
