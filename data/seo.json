@@ -1,29 +1,27 @@
 {
   "updated": "2026-12-10",
-  "note": "Numbers come from Google Analytics 4, Google Search Console and PageSpeed Insights, pulled on the dates shown. The Friday report adds a row to weekly each week.",
+  "note": "Numbers come from Google Analytics 4, Google Search Console and PageSpeed Insights, pulled on the dates shown. Weeks run Friday to Thursday, matching the Friday report, which adds a row each week.",
   "weekly": [
     {
-      "week": "Nov 18 to Nov 24",
-      "start": "2026-11-18",
+      "week": "Nov 20 to Nov 26",
+      "start": "2026-11-20",
       "visitors": 177,
-      "pageviews": 210,
+      "pageviews": 204,
       "form_messages": 3,
       "phone_email_taps": 3,
-      "impressions": 615,
-      "clicks": 21,
-      "position": 11.5
+      "impressions": 580,
+      "clicks": 16
     },
     {
-      "week": "Nov 25 to Dec 1",
-      "start": "2026-11-25",
-      "visitors": 147,
-      "pageviews": 192,
-      "form_messages": 6,
+      "week": "Nov 27 to Dec 3",
+      "start": "2026-11-27",
+      "visitors": 169,
+      "pageviews": 226,
+      "form_messages": 7,
       "phone_email_taps": 0,
-      "impressions": 746,
-      "clicks": 13,
-      "position": 16.6,
-      "note": "Thanksgiving week"
+      "impressions": 1137,
+      "clicks": 18,
+      "position": 14.8
     }
   ],
   "monthly": [
@@ -56,14 +54,13 @@
     }
   ],
   "since_launch": {
-    "through": "2026-12-01",
-    "visitors": 1430,
-    "pageviews": 2104,
-    "form_messages": 22,
+    "through": "2026-12-03",
+    "visitors": 1487,
+    "pageviews": 2184,
+    "form_messages": 25,
     "phone_email_taps": 7,
-    "impressions": 4850,
-    "clicks": 202,
-    "position": 10.7,
+    "impressions": 5420,
+    "clicks": 209,
     "ai_assistant_visits": 7
   },
   "traffic_sources": {

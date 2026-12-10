@@ -45,9 +45,10 @@ async function loadFeed() {
     return [...xml.querySelectorAll('item')].map(i => ({ title: i.querySelector('title')?.textContent.trim() || '', link: i.querySelector('link')?.textContent.trim() || '', date: new Date(i.querySelector('pubDate')?.textContent || '') })).filter(i => i.title && !isNaN(i.date));
   } catch (e) { return []; }
 }
-async function loadSEO() {
-  try { const res = await fetch(`data/seo.json?_=${Date.now()}`, { cache: 'no-store' }); return res.ok ? await res.json() : null; } catch (e) { return null; }
+async function loadJSON(path) {
+  try { const res = await fetch(`${path}?_=${Date.now()}`, { cache: 'no-store' }); return res.ok ? await res.json() : null; } catch (e) { return null; }
 }
+const loadSEO = () => loadJSON('data/seo.json');
 async function loadPlan() {   // planned titles by date, from the Claude Design post builder
   try {
     const res = await fetch(`design/posting-calendar.html?_=${Date.now()}`, { cache: 'no-store' });
@@ -290,9 +291,18 @@ const VIEW = {
   },
   'reports.html': {
     label: 'Results', title: 'Reports',
-    sub: 'Month-end numbers from the website analytics and social accounts.',
+    sub: 'Every report prepared for Don, newest first, and the month by month numbers behind them.',
     draw(el, D) {
-      el.innerHTML = table([{ h: 'Month', cls: 'nowrap t', f: r => esc(r.Month) }, ...['Website visits', 'Blog views', 'Inquiries', 'LinkedIn followers'].map(c => ({ h: c, cls: 'num', f: r => r[c] ? esc(num(r[c]).toLocaleString('en-US')) : '' })), { h: 'Top post', f: r => esc(r['Top post']) }, { h: 'Notes', cls: 'note', f: r => esc(r.Notes) }], D.Reports, 'No reports yet. Add rows to the Reports tab of the sheet.');
+      const R = D.ReportLog, seo = D.SEO;
+      const list = R && R.reports ? R.reports.slice().sort((a, b) => b.date.localeCompare(a.date)) : [];
+      const n = v => (v ?? '') === '' ? '' : Number(v).toLocaleString('en-US');
+      const sheetRows = D.Reports.filter(r => !isExample(r));
+      el.innerHTML = `${R ? `<div class="note-box">${esc(R.note)}</div>` : ''}
+      <h2 style="margin-top:0">Reports to Don</h2>
+      ${list.length ? list.map((r, i) => `<details class="report"${i === 0 ? ' open' : ''}><summary><span class="label">${esc(r.type)} · ${esc(r.period)}</span><b>${esc(r.subject)}</b><small>Prepared ${esc(fmt(parseDate(r.date), { month: 'long', day: 'numeric', year: 'numeric' }))}</small>${r.highlights ? `<span class="hl">${r.highlights.map(h => `<span>${esc(h)}</span>`).join('')}</span>` : ''}</summary><div class="report-body">${esc(r.body)}</div></details>`).join('') : '<div class="empty">No reports yet. The Friday report adds itself here.</div>'}
+      <h2>Month by month</h2>
+      ${seo ? table([{ h: 'Month', cls: 'nowrap t', f: r => esc(r.month) }, { h: 'Visitors', cls: 'num', f: r => n(r.visitors) }, { h: 'Page views', cls: 'num', f: r => n(r.pageviews) }, { h: 'Form messages', cls: 'num', f: r => n(r.form_messages) }, { h: 'Shown on Google', cls: 'num', f: r => n(r.impressions) }, { h: 'Google clicks', cls: 'num', f: r => n(r.clicks) }], seo.monthly, 'No months yet.') : '<div class="empty">Could not load the monthly numbers.</div>'}
+      ${sheetRows.length ? `<h2>From the sheet</h2>${table([{ h: 'Month', cls: 'nowrap t', f: r => esc(r.Month) }, ...['Website visits', 'Blog views', 'Inquiries', 'LinkedIn followers'].map(c => ({ h: c, cls: 'num', f: r => r[c] ? esc(num(r[c]).toLocaleString('en-US')) : '' })), { h: 'Top post', f: r => esc(r['Top post']) }, { h: 'Notes', cls: 'note', f: r => esc(r.Notes) }], sheetRows, '')}` : ''}`;
     }
   }
 };
@@ -312,9 +322,9 @@ async function boot() {
   const load = async () => {
     document.getElementById('stamp').textContent = 'Loading…';
     try {
-      const [data, feed, seo, plan] = await Promise.all([Promise.all(TABS.map(loadTab)), loadFeed(), loadSEO(), loadPlan()]);
+      const [data, feed, seo, plan, reportLog] = await Promise.all([Promise.all(TABS.map(loadTab)), loadFeed(), loadSEO(), loadPlan(), loadJSON('data/reports.json')]);
       const D = Object.fromEntries(TABS.map((t, i) => [t, data[i]]));
-      D.Posts = mergeFeed(D.Posts, feed, plan); D.Feed = feed; D.SEO = seo;
+      D.Posts = mergeFeed(D.Posts, feed, plan); D.Feed = feed; D.SEO = seo; D.ReportLog = reportLog;
       const S = stats(D);
       const fresh = el.cloneNode(false); el.replaceWith(fresh); fresh.id = 'view';
       view.draw(fresh, D, S);
