@@ -39,8 +39,8 @@ a:hover{color:#0C6393;text-decoration:underline}
         <span style="font-size:10px;letter-spacing:0.18em;text-transform:uppercase;color:#5B6B77;font-weight:600;border-left:1px solid #D8DFE4;padding-left:12px">Content calendar</span>
       </div>
       <div style="display:flex;justify-content:space-between;align-items:baseline;margin-top:14px">
-        <div style="font-size:22px;font-weight:700;letter-spacing:-0.3px">July – November 2026</div>
-        <div style="font-size:11px;color:#5B6B77">37 posts · Tue &amp; Thu · social + blog</div>
+        <div style="font-size:22px;font-weight:700;letter-spacing:-0.3px">July – December 2026</div>
+        <div style="font-size:11px;color:#5B6B77">41 posts · Tue &amp; Thu · social + blog</div>
       </div>
       <div style="font-size:11.5px;line-height:1.5;color:#5B6B77;margin-top:6px">Two posts a week, Tue &amp; Thu. Each goes out as a social carousel and a matching blog, same photos and words. Click any post to preview and download.</div>
     </div>
@@ -1081,9 +1081,67 @@ class Component extends DCLogic {
         { mode:'markfull', eyebrow:'From all of us at Alares', headline:'Happy Thanksgiving.' }
       ],
       caption:"Hospitals do not close for Thanksgiving. Today, at VA medical centers across the country, someone is watching the boilers, checking the chillers and answering the alarms so patients stay warm and cared for. Most of our work happens alongside those crews, and none of it works without them. To the facility staff, the engineers and the veterans we work for: thank you. Happy Thanksgiving from all of us at Alares.",
-      tags:['#Thanksgiving','#ThankYou','#FacilityManagement','#VeteranOwned','#VA'] } ];
+      tags:['#Thanksgiving','#ThankYou','#FacilityManagement','#VeteranOwned','#VA'] },
+    { id:'w20t', wk:20, dateLabel:'Tue · Dec 1', date:'December 1, 2026', kind:'social', layout:'I · Plate', pillar:'Case study',
+      title:'Nobody had to crawl into this tunnel.',
+      xTitle:'Nobody had to crawl\ninto this tunnel.',
+      xSlot:'manchester-tunnel',
+      slides:[
+        { mode:'plate', slot:'manchester-tunnel', placeholder:'Steam pipes in a low utility tunnel', eyebrow:'Case study / Manchester VAMC, NH', headline:'Nobody had to crawl\ninto this tunnel.' },
+        { mode:'flat', eyebrow:'The problem', headline:'Worn out steam pipes in\na tunnel four feet high.' },
+        { mode:'stat', stat:'500 ft', statLabel:'of confined space tunnel, running under offices and patient care.' },
+        { mode:'flat', eyebrow:'What we did', headline:'We sent a camera\nrobot in instead.' },
+        { mode:'flat', eyebrow:'The bonus', headline:'Contractors priced the\njob off the real video.' },
+        { mode:'flat', eyebrow:'The result', headline:'Accurate drawings.\nRealistic bids.' }
+      ],
+      caption:"The steam piping at the Manchester VA ran through a 500 foot tunnel under offices and patient care areas. Parts of it were only four feet high, and it was classified as a confined space. Instead of sending surveyors crawling through it, we drove a remote vehicle with three cameras down the full length and recorded every trap, valve and fitting. We also scanned the mechanical room into a 3D model. Then we handed the tunnel video to contractors during bidding, so they priced what was actually there. The $12.6M replacement was designed on verified conditions, and nobody had to go in.",
+      tags:['#MEP','#SteamDistribution','#3DScanning','#HealthcareEngineering','#VA'] },
 
-  WEEK_RANGE = { 1:'Jul 21, 23', 2:'Jul 28, 30', 3:'Aug 4, 6', 4:'Aug 11, 13', 5:'Aug 18, 20', 6:'Aug 25, 27', 7:'Sep 1, 3', 8:'Sep 8, 10', 9:'Sep 15, 17', 10:'Sep 22, 24', 11:'Sep 29, Oct 1', 12:'Oct 6, 8', 13:'Oct 13, 15', 14:'Oct 20, 22', 15:'Oct 27, 29', 16:'Nov 3, 5', 17:'Nov 10, 12', 18:'Nov 17, 19', 19:'Nov 24, 26' };
+    { id:'w20th', wk:20, dateLabel:'Thu · Dec 3', date:'December 3, 2026', kind:'social', layout:'F · Split stack', pillar:'How we work',
+      title:'The drawings are done. The job is not.',
+      xTitle:'The drawings are done.\nThe job is not.',
+      xFlat:true,
+      slides:[
+        { mode:'flat', eyebrow:'How we work', headline:'The drawings are done.\nThe job is not.' },
+        { mode:'split', img:'assets/projects/drawing-review-1.jpg', eyebrow:'Submittals', headline:'We check what the\ncontractor will install.' },
+        { mode:'flat', eyebrow:'Questions from the field', headline:'We answer them before\nthey stall the site.' },
+        { mode:'flat', eyebrow:'Shop drawings', headline:'We catch conflicts\nbefore they get built.' },
+        { mode:'flat', eyebrow:'Why it matters', headline:'The designer stays\nuntil it is built right.' }
+      ],
+      caption:"Most people think a designer's job ends when the drawings are stamped. On our projects it does not. Once construction starts we review the submittals, so the equipment the contractor plans to install matches the design. We answer the questions that come up in the field, quickly, so the site does not sit waiting. And we check the shop drawings, where a pipe and a duct trying to occupy the same space is cheap to fix on paper and expensive to fix in a ceiling. At the Albany VA boiler plant we are doing exactly that right now. The building that gets built should be the building that was designed.",
+      tags:['#ConstructionAdministration','#MEP','#Architecture','#FederalProjects','#VA'] },
+    { id:'w21t', wk:21, dateLabel:'Tue · Dec 8', date:'December 8, 2026', kind:'social', layout:'F · Split stack', pillar:'Case study',
+      title:'A lab that only breathes outside air.',
+      xTitle:'A lab that only\nbreathes outside air.',
+      xSlot:'bedford-b83',
+      slides:[
+        { mode:'split', slot:'bedford-b83', placeholder:'Research lab interior with exhaust hoods', eyebrow:'Case study / Bedford VAMC, MA', headline:'A lab that only\nbreathes outside air.' },
+        { mode:'flat', eyebrow:'The rule', headline:'Research labs cannot\nrecirculate their air.' },
+        { mode:'flat', eyebrow:'Why it costs so much', headline:'Every bit gets heated\nor cooled, then exhausted.' },
+        { mode:'flat', eyebrow:'Our design', headline:'A heat pump system\nto condition it.' },
+        { mode:'stat', stat:'35%', statLabel:'lower energy costs for the research building.' },
+        { mode:'flat', eyebrow:'Why it matters', headline:'Clean air for the lab.\nA lower bill for the VA.' }
+      ],
+      caption:"Building 83 at the Bedford VA is a research facility, and research labs run on 100 percent outside air. Nothing gets recirculated, so every bit of air that comes in has to be heated or cooled, used once, and exhausted. That makes labs some of the most expensive spaces to run. Alares designed a heat pump system to condition that outside air, and it cut the building's energy costs by about 35 percent. The lab gets the air it needs, and the VA pays less for it every month.",
+      tags:['#HVAC','#EnergyEfficiency','#HeatPumps','#Labs','#VA'] },
+
+    { id:'w21th', wk:21, dateLabel:'Thu · Dec 10', date:'December 10, 2026', kind:'social', layout:'J · Flat blue', pillar:'For facility managers',
+      title:'Five questions before you hire an A/E firm.',
+      xFlat:true,
+      xTitle:'Five questions before\nyou hire an A/E firm.',
+      slides:[
+        { mode:'flat', eyebrow:'For facility managers', headline:'Five questions before\nyou hire an A/E firm.' },
+        { mode:'flat', eyebrow:'Question 1', headline:'Have you designed in\nan occupied hospital?' },
+        { mode:'flat', eyebrow:'Question 2', headline:'How will you check\nexisting conditions?' },
+        { mode:'flat', eyebrow:'Question 3', headline:'How will you keep\nthe building running?' },
+        { mode:'flat', eyebrow:'Question 4', headline:'Who coordinates every\ndiscipline on the job?' },
+        { mode:'flat', eyebrow:'Question 5', headline:'Will you stay through\nconstruction?' },
+        { mode:'flat', eyebrow:'Our answer', headline:'Alares checks\nall five boxes.' }
+      ],
+      caption:"Before you hire an architecture and engineering firm for a hospital project, ask five things. Have they designed in a building that stayed open, or only in empty ones? How will they verify existing conditions, since old drawings rarely match the field? What is their plan to keep steam, cooling and power on during the work? Who coordinates architecture, MEP, structural and fire protection so the drawings agree with each other? And will they stay through construction to review submittals and answer RFIs? The answers tell you more than the portfolio does. Alares checks all five.",
+      tags:['#FacilityManagement','#HealthcareEngineering','#Procurement','#VA'] } ];
+
+  WEEK_RANGE = { 1:'Jul 21, 23', 2:'Jul 28, 30', 3:'Aug 4, 6', 4:'Aug 11, 13', 5:'Aug 18, 20', 6:'Aug 25, 27', 7:'Sep 1, 3', 8:'Sep 8, 10', 9:'Sep 15, 17', 10:'Sep 22, 24', 11:'Sep 29, Oct 1', 12:'Oct 6, 8', 13:'Oct 13, 15', 14:'Oct 20, 22', 15:'Oct 27, 29', 16:'Nov 3, 5', 17:'Nov 10, 12', 18:'Nov 17, 19', 19:'Nov 24, 26', 20:'Dec 1, 3', 21:'Dec 8, 10' };
 
   get edits(){
     if(!this._edits){ try{ this._edits = JSON.parse(localStorage.getItem('alares-cal-text-edits')||'{}'); }catch(e){ this._edits = {}; } }
@@ -1193,7 +1251,7 @@ class Component extends DCLogic {
     const sel = this.state.sel;
     const badgeSocial = { display:'inline-flex',alignItems:'center',justifyContent:'center',fontSize:'9px',fontWeight:700,letterSpacing:'0.06em',color:'#FFFFFF',background:'#0E74BB',padding:'3px 7px',whiteSpace:'nowrap' };
     const badgeBlog = { ...badgeSocial, background:'#16222C' };
-    const weeks = [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19].map(wk => ({
+    const weeks = [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21].map(wk => ({
       label:'Week '+wk, range:this.WEEK_RANGE[wk],
       days:this.DAYS.filter(d=>d.wk===wk).map(dd=>{ const d=this._merge(dd);
         const on = d.id===sel;

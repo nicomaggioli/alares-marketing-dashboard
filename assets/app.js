@@ -6,13 +6,14 @@ const TABS = ['Opportunities', 'Outreach', 'Posts', 'Newsletter', 'Listings', 'H
 const PAGES = [
   ['index.html', 'Overview'], ['opportunities.html', 'Opportunities'], ['outreach.html', 'Outreach'],
   ['content.html', 'Content calendar'], ['design/posting-calendar.html', 'Post builder'], ['design/brand-guidelines.html', 'Brand guidelines'], ['newsletter.html', 'Newsletter'], ['listings.html', 'Listings'],
-  ['hours.html', 'Hours'], ['reports.html', 'Reports']
+  ['seo.html', 'SEO'], ['hours.html', 'Hours'], ['reports.html', 'Reports']
 ];
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const safeUrl = u => /^https?:\/\//i.test(String(u || '').trim()) ? String(u).trim() : '';
 const link = (u, text) => safeUrl(u) ? `<a href="${esc(safeUrl(u))}" target="_blank" rel="noopener">${esc(text)}</a>` : '';
 const num = v => { const n = parseFloat(String(v ?? '').replace(/[^0-9.\-]/g, '')); return isNaN(n) ? 0 : n; };
+const FEED_URL = 'https://alaresengineering.com/blog/feed.xml';
 const isExample = r => /^EXAMPLE/i.test(Object.values(r)[0] || '');
 
 function parseCSV(text) {
@@ -36,6 +37,48 @@ async function loadTab(name) {
   const head = (rows.shift() || []).map(h => h.trim());
   return rows.filter(r => r.some(c => c.trim() !== '')).map(r => Object.fromEntries(head.map((h, i) => [h, (r[i] || '').trim()])));
 }
+async function loadFeed() {
+  try {
+    const res = await fetch(`${FEED_URL}?_=${Date.now()}`, { cache: 'no-store' });
+    if (!res.ok) return [];
+    const xml = new DOMParser().parseFromString(await res.text(), 'application/xml');
+    return [...xml.querySelectorAll('item')].map(i => ({ title: i.querySelector('title')?.textContent.trim() || '', link: i.querySelector('link')?.textContent.trim() || '', date: new Date(i.querySelector('pubDate')?.textContent || '') })).filter(i => i.title && !isNaN(i.date));
+  } catch (e) { return []; }
+}
+async function loadSEO() {
+  try { const res = await fetch(`data/seo.json?_=${Date.now()}`, { cache: 'no-store' }); return res.ok ? await res.json() : null; } catch (e) { return null; }
+}
+async function loadPlan() {   // planned titles by date, from the Claude Design post builder
+  try {
+    const res = await fetch(`design/posting-calendar.html?_=${Date.now()}`, { cache: 'no-store' });
+    if (!res.ok) return [];
+    const t = await res.text(), out = [];
+    for (const m of t.matchAll(/date:'([A-Z][a-z]+ \d{1,2}, \d{4})'[^}]*?title:'((?:[^'\\]|\\.)*)'/g)) out.push({ date: new Date(m[1]), title: m[2].replace(/\\'/g, "'") });
+    return out.filter(p => !isNaN(p.date));
+  } catch (e) { return []; }
+}
+const dayKey = d => d ? `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}` : '';
+const norm = s => String(s || '').toLowerCase().replace(/[-–—]/g, ' ').replace(/[^a-z0-9 ]/g, '').replace(/\s+/g, ' ').trim();
+const tbd = r => !r.Title || /^to be decided$/i.test(r.Title);
+/* The Posts tab fills itself in: planned titles come from the post builder, and published posts
+   (title, link, Blog status) come from the site's RSS feed. Social statuses still come from the sheet. */
+function mergeFeed(posts, feed, plan) {
+  const rows = posts.map(r => ({ ...r }));
+  for (const r of rows) if (tbd(r)) { const p = plan.find(p => dayKey(p.date) === dayKey(parseDate(r.Date))); if (p) r.Title = p.title; }
+  const used = new Set();
+  const publish = (r, it) => { used.add(it); if (!r['Blog link']) r['Blog link'] = it.link; if (!r.Blog || r.Blog === 'Planned') r.Blog = 'Published'; if (tbd(r)) r.Title = it.title; };
+  for (const r of rows) {
+    const it = feed.find(i => !used.has(i) && ((r['Blog link'] && norm(r['Blog link']) === norm(i.link)) || (!tbd(r) && norm(r.Title) === norm(i.title))));
+    if (it) publish(r, it);
+  }
+  for (const r of rows) {   // a past row still undecided takes the only unmatched post from that day
+    if (!tbd(r)) continue;
+    const same = feed.filter(i => !used.has(i) && dayKey(i.date) === dayKey(parseDate(r.Date)));
+    if (same.length === 1) publish(r, same[0]);
+  }
+  for (const it of feed) if (!used.has(it)) rows.push({ Date: `${it.date.getMonth() + 1}/${it.date.getDate()}/${it.date.getFullYear()}`, Title: it.title, Type: 'Blog', Blog: 'Published', 'Blog link': it.link });
+  return rows;
+}
 function parseDate(s) {
   if (!s) return null;
   let m = String(s).match(/^(\d{1,2})\/(\d{1,2})\/(\d{2,4})/);
@@ -58,7 +101,8 @@ const TONE = {
   Watching: '', Reviewing: 'blue', Bidding: 'amber', Submitted: 'blue', Won: 'green', Lost: 'red', Passed: '',
   'To contact': '', Contacted: 'blue', Replied: 'amber', 'Meeting set': 'amber', Teaming: 'green', 'Not a fit': '',
   Planned: '', Drafted: 'amber', Scheduled: 'blue', Posted: 'green', Published: 'green', Skipped: '', 'No blog': '',
-  Idea: '', Sent: 'green', Correct: 'green', 'Needs fix': 'red', 'In progress': 'amber', 'Not claimed': 'amber'
+  Idea: '', Sent: 'green', Correct: 'green', 'Needs fix': 'red', 'In progress': 'amber', 'Not claimed': 'amber',
+  Done: 'green', 'To do': 'amber', Waiting: 'blue'
 };
 const pill = s => s ? `<span class="pill ${TONE[s] || ''}">${esc(s)}</span>` : '<span class="pill">Not set</span>';
 const OPEN_OPP = ['Watching', 'Reviewing', 'Bidding'];
@@ -96,6 +140,15 @@ function chips(el, rows, key, order, draw) {
   paint();
 }
 
+function seoTiles(seo, feed) {
+  const w = seo && seo.weekly && seo.weekly[seo.weekly.length - 1];
+  const ix = seo && seo.indexing;
+  const latest = (feed || []).slice().sort((a, b) => b.date - a.date)[0];
+  return `<a class="tile" href="seo.html"><span class="label">Google clicks</span><div class="n">${w ? w.clicks : '–'}</div><div class="d">${w ? `${w.impressions.toLocaleString('en-US')} appearances · week of ${esc(w.week)}` : 'No SEO data yet'}</div></a>
+        <a class="tile" href="seo.html"><span class="label">Pages on Google</span><div class="n">${ix ? ix.indexed : '–'}<small>${ix ? ` / ${ix.sitemap_pages}` : ''}</small></div><div class="d">${ix ? `Indexed as of ${esc(fmt(parseDate(ix.as_of)))}` : ''}</div></a>
+        <a class="tile" href="content.html"><span class="label">Latest blog post</span><div class="n" style="font-size:24px;padding-top:6px">${latest ? esc(fmtLong(latest.date)) : 'None'}</div><div class="d">${latest ? esc(latest.title) : ''}</div></a>`;
+}
+
 const VIEW = {
   'index.html': {
     label: 'Marketing', title: 'Alares Marketing Dashboard',
@@ -114,6 +167,7 @@ const VIEW = {
         <a class="tile ${S.followUps.length ? 'alert' : ''}" href="outreach.html"><span class="label">Follow-ups due</span><div class="n">${S.followUps.length}</div><div class="d">Of ${S.out.length} firms tracked</div></a>
         <a class="tile" href="content.html"><span class="label">Next post</span><div class="n" style="font-size:24px;padding-top:6px">${next ? esc(fmtLong(next._d)) : 'None'}</div><div class="d">${next ? esc(next.Title) : 'Nothing scheduled'}</div></a>
         <a class="tile ${S.fixes.length ? 'alert' : ''}" href="listings.html"><span class="label">Listings to fix</span><div class="n">${S.fixes.length}</div><div class="d">Of ${D.Listings.length} listings checked</div></a>
+        ${seoTiles(D.SEO, D.Feed)}
       </div>
       <div class="cols">
         <div><h2>Next 7 days: posts</h2><div class="list">${week.length ? week.map(r => `<div class="row"><div><b>${esc(r.Title)}</b><small>${esc(r.Type || 'Post')}</small></div><span class="m">${esc(fmtLong(r._d))}</span></div>`).join('') : '<div class="row"><span class="m">No posts scheduled in the next 7 days.</span></div>'}</div></div>
@@ -183,6 +237,49 @@ const VIEW = {
       el.innerHTML = table([{ h: 'Listing', cls: 't', f: r => link(r.Link, r.Listing) || esc(r.Listing) }, { h: 'Status', f: r => pill(r.Status) }, { h: 'What it shows now', cls: 'note', f: r => esc(r['What it shows now']) }, { h: 'Next step', cls: 'note', f: r => esc(r['Next step']) }], rows, 'No listings yet.');
     }
   },
+  'seo.html': {
+    label: 'Search', title: 'SEO',
+    sub: 'How Alares shows up on Google, Bing and AI search: weekly numbers, the searches that find the site, and what is still to do.',
+    draw(el, D) {
+      const seo = D.SEO;
+      if (!seo) { el.innerHTML = '<div class="error">Could not load the SEO numbers (data/seo.json).</div>'; return; }
+      const w = seo.weekly[seo.weekly.length - 1], p = seo.weekly[seo.weekly.length - 2];
+      const delta = (a, b, lowerBetter) => { if (b === undefined || b === null) return ''; const d = a - b; if (!d) return 'same as the week before'; const up = d > 0; const good = lowerBetter ? !up : up; return `<span style="color:var(--${good ? 'green' : 'red'})">${up ? 'up' : 'down'} ${Math.abs(Math.round(d * 10) / 10)}</span> on the week before`; };
+      const L = seo.since_launch, ix = seo.indexing, ps = seo.pagespeed;
+      const n = v => (v ?? '') === '' ? '' : Number(v).toLocaleString('en-US');
+      el.innerHTML = `<div class="note-box">${esc(seo.note)} Last updated ${esc(fmt(parseDate(seo.updated), { month: 'long', day: 'numeric', year: 'numeric' }))}.</div>
+      <div class="tiles">
+        <div class="tile"><span class="label">Google clicks</span><div class="n">${w.clicks}</div><div class="d">Week of ${esc(w.week)}<br>${delta(w.clicks, p && p.clicks)}</div></div>
+        <div class="tile"><span class="label">Times shown on Google</span><div class="n">${n(w.impressions)}</div><div class="d">Week of ${esc(w.week)}<br>${delta(w.impressions, p && p.impressions)}</div></div>
+        <div class="tile"><span class="label">Average position</span><div class="n">${w.position}</div><div class="d">Lower is better<br>${delta(w.position, p && p.position, true)}</div></div>
+        <div class="tile"><span class="label">Pages on Google</span><div class="n">${ix.indexed}<small> / ${ix.sitemap_pages}</small></div><div class="d">Indexed as of ${esc(fmt(parseDate(ix.as_of)))}; ${ix.not_indexed} not indexed</div></div>
+        <div class="tile"><span class="label">Contact form messages</span><div class="n">${w.form_messages}</div><div class="d">Week of ${esc(w.week)}<br>${delta(w.form_messages, p && p.form_messages)}</div></div>
+        <div class="tile"><span class="label">Visitors since launch</span><div class="n">${n(L.visitors)}</div><div class="d">Sep 21 to ${esc(fmt(parseDate(L.through)))} · ${n(L.clicks)} from Google clicks</div></div>
+      </div>
+      <h2>By week</h2>
+      ${table([{ h: 'Week', cls: 'nowrap t', f: r => esc(r.week) }, { h: 'Visitors', cls: 'num', f: r => n(r.visitors) }, { h: 'Page views', cls: 'num', f: r => n(r.pageviews) }, { h: 'Form messages', cls: 'num', f: r => n(r.form_messages) }, { h: 'Phone or email taps', cls: 'num', f: r => n(r.phone_email_taps) }, { h: 'Shown on Google', cls: 'num', f: r => n(r.impressions) }, { h: 'Google clicks', cls: 'num', f: r => n(r.clicks) }, { h: 'Avg position', cls: 'num', f: r => esc(r.position) }, { h: 'Notes', cls: 'note', f: r => esc(r.note) }], seo.weekly.slice().reverse(), 'No weeks yet.')}
+      <h2>By month</h2>
+      ${table([{ h: 'Month', cls: 'nowrap t', f: r => esc(r.month) }, { h: 'Visitors', cls: 'num', f: r => n(r.visitors) }, { h: 'Page views', cls: 'num', f: r => n(r.pageviews) }, { h: 'Form messages', cls: 'num', f: r => n(r.form_messages) }, { h: 'Shown on Google', cls: 'num', f: r => n(r.impressions) }, { h: 'Google clicks', cls: 'num', f: r => n(r.clicks) }, { h: 'Avg position', cls: 'num', f: r => esc(r.position) }], seo.monthly, 'No months yet.')}
+      <p class="sub">Since launch (Sep 21 to ${esc(fmt(parseDate(L.through), { month: 'short', day: 'numeric' }))}): ${n(L.visitors)} visitors, ${n(L.pageviews)} page views, ${n(L.form_messages)} contact form messages, ${n(L.phone_email_taps)} phone or email taps, shown on Google ${n(L.impressions)} times, ${n(L.clicks)} Google clicks, ${n(L.ai_assistant_visits)} visits from AI assistants. Form messages include any spam or test sends.</p>
+      <div class="cols">
+        <div><h2>Where visitors come from</h2><div class="list">${seo.traffic_sources.rows.map(([k, v]) => `<div class="row"><div><b>${esc(k)}</b></div><span class="m">${n(v)} visits</span></div>`).join('')}</div><p class="stamp">Since launch, through ${esc(fmt(parseDate(seo.traffic_sources.through)))}</p></div>
+        <div><h2>Site quality</h2><div class="list">${[['Performance', ps.performance], ['Accessibility', ps.accessibility], ['Best practices', ps.best_practices], ['SEO', ps.seo]].map(([k, v]) => `<div class="row"><div><b>${k}</b></div><span class="m">${v} / 100</span></div>`).join('')}</div><p class="stamp">PageSpeed Insights, ${esc(ps.page)}, ${esc(fmt(parseDate(ps.date)))}</p></div>
+      </div>
+      <h2>Searches that bring clicks</h2>
+      ${table([{ h: 'Search', cls: 't', f: r => esc(r[0]) }, { h: 'Clicks', cls: 'num', f: r => n(r[1]) }, { h: 'Shown', cls: 'num', f: r => n(r[2]) }, { h: 'Position', cls: 'num', f: r => esc(r[3]) }], seo.queries.brand, '')}
+      <h2>Searches where Alares shows up but nobody clicked yet</h2>
+      ${table([{ h: 'Search', cls: 't', f: r => esc(r[0]) }, { h: 'Shown', cls: 'num', f: r => n(r[1]) }, { h: 'Position', cls: 'num', f: r => esc(r[2]) }, { h: 'Page that answers it', cls: 'note', f: r => esc(r[3]) }], seo.queries.no_clicks, '')}
+      <p class="stamp">Google Search Console, ${esc(seo.queries.as_of)}</p>
+      <h2>AI search checklist</h2>
+      ${table([{ h: 'Item', cls: 't', f: r => esc(r.item) }, { h: 'Search engine (AI tools)', cls: 'note', f: r => esc(r.engine) }, { h: 'Status', f: r => pill(r.status) }, { h: 'Notes', cls: 'note', f: r => esc(r.note || (r.date ? 'Done ' + fmt(parseDate(r.date)) : '')) }], seo.ai_search, '')}
+      <h2>To do</h2>
+      ${table([{ h: 'Task', cls: 't', f: r => esc(r.task) }, { h: 'Who', cls: 'nowrap', f: r => esc(r.who) }, { h: 'Status', f: r => pill(r.status) }], seo.todo, 'Nothing to do.')}
+      <h2>Pages sent to Google for indexing</h2>
+      <div class="note-box">Requested ${esc(fmt(parseDate(ix.requested_on), { month: 'long', day: 'numeric' }))}: ${ix.requested.map(u => `<a href="https://alaresengineering.com${esc(u)}" target="_blank" rel="noopener">${esc(u)}</a>`).join(', ')}</div>
+      <h2>Work log</h2>
+      <div class="list">${seo.log.map(([d, t]) => `<div class="row"><div><b>${esc(t)}</b></div><span class="m">${esc(fmt(parseDate(d)))}</span></div>`).join('')}</div>`;
+    }
+  },
   'hours.html': {
     label: 'Time', title: 'Hours',
     sub: `Hours worked each week by type of work, against a ${TARGET_HOURS}-hour weekly target.`,
@@ -215,8 +312,9 @@ async function boot() {
   const load = async () => {
     document.getElementById('stamp').textContent = 'Loading…';
     try {
-      const data = await Promise.all(TABS.map(loadTab));
+      const [data, feed, seo, plan] = await Promise.all([Promise.all(TABS.map(loadTab)), loadFeed(), loadSEO(), loadPlan()]);
       const D = Object.fromEntries(TABS.map((t, i) => [t, data[i]]));
+      D.Posts = mergeFeed(D.Posts, feed, plan); D.Feed = feed; D.SEO = seo;
       const S = stats(D);
       const fresh = el.cloneNode(false); el.replaceWith(fresh); fresh.id = 'view';
       view.draw(fresh, D, S);

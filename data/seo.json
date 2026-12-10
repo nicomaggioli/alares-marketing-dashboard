@@ -1,0 +1,318 @@
+{
+  "updated": "2026-12-10",
+  "note": "Numbers come from Google Analytics 4, Google Search Console and PageSpeed Insights, pulled on the dates shown. The Friday report adds a row to weekly each week.",
+  "weekly": [
+    {
+      "week": "Nov 18 to Nov 24",
+      "start": "2026-11-18",
+      "visitors": 177,
+      "pageviews": 210,
+      "form_messages": 3,
+      "phone_email_taps": 3,
+      "impressions": 615,
+      "clicks": 21,
+      "position": 11.5
+    },
+    {
+      "week": "Nov 25 to Dec 1",
+      "start": "2026-11-25",
+      "visitors": 147,
+      "pageviews": 192,
+      "form_messages": 6,
+      "phone_email_taps": 0,
+      "impressions": 746,
+      "clicks": 13,
+      "position": 16.6,
+      "note": "Thanksgiving week"
+    }
+  ],
+  "monthly": [
+    {
+      "month": "Sep 21 to 30 (launch)",
+      "visitors": 164,
+      "pageviews": 244,
+      "form_messages": 2,
+      "impressions": 484,
+      "clicks": 38,
+      "position": 6.8
+    },
+    {
+      "month": "October",
+      "visitors": 659,
+      "pageviews": 1004,
+      "form_messages": 5,
+      "impressions": 1700,
+      "clicks": 88,
+      "position": 8.2
+    },
+    {
+      "month": "November",
+      "visitors": 603,
+      "pageviews": 804,
+      "form_messages": 14,
+      "impressions": 2530,
+      "clicks": 73,
+      "position": 13.2
+    }
+  ],
+  "since_launch": {
+    "through": "2026-12-01",
+    "visitors": 1430,
+    "pageviews": 2104,
+    "form_messages": 22,
+    "phone_email_taps": 7,
+    "impressions": 4850,
+    "clicks": 202,
+    "position": 10.7,
+    "ai_assistant_visits": 7
+  },
+  "traffic_sources": {
+    "through": "2026-12-01",
+    "rows": [
+      [
+        "Direct",
+        1108
+      ],
+      [
+        "Google and other search",
+        322
+      ],
+      [
+        "Social media",
+        121
+      ],
+      [
+        "Other websites",
+        19
+      ],
+      [
+        "Unassigned",
+        9
+      ],
+      [
+        "AI assistants (ChatGPT and others)",
+        7
+      ]
+    ]
+  },
+  "queries": {
+    "as_of": "Nov 25 to Dec 1",
+    "brand": [
+      [
+        "alares llc",
+        2,
+        7,
+        1.7
+      ],
+      [
+        "alares architects and engineers",
+        2,
+        4,
+        1.0
+      ],
+      [
+        "alares engineering",
+        2,
+        3,
+        1.0
+      ],
+      [
+        "alares",
+        1,
+        37,
+        5.8
+      ]
+    ],
+    "no_clicks": [
+      [
+        "sdvosb meaning",
+        54,
+        8.4,
+        "What SDVOSB means (retitled Dec 2)"
+      ],
+      [
+        "sdvosb set aside contracts",
+        14,
+        19.1,
+        "New guide, Dec 2"
+      ],
+      [
+        "section 203 study consultant",
+        14,
+        34.9,
+        ""
+      ],
+      [
+        "hospital hvac redundancy",
+        12,
+        16.7,
+        "Why hospitals build two of everything"
+      ],
+      [
+        "neqa environmental assessment services",
+        11,
+        53.1,
+        ""
+      ]
+    ]
+  },
+  "indexing": {
+    "as_of": "2026-11-30",
+    "indexed": 57,
+    "not_indexed": 14,
+    "sitemap_pages": 82,
+    "requested_on": "2026-12-02",
+    "requested": [
+      "/healthcare/",
+      "/va-medical-centers/",
+      "/contact/",
+      "/blog/sdvosb-set-aside-contracts/",
+      "/blog/hospital-boiler-replacement/",
+      "/blog/hospital-sterilization-steam/",
+      "/commissioning/",
+      "/blog/what-sdvosb-means/",
+      "/blog/stop-replacing-in-kind/"
+    ]
+  },
+  "pagespeed": {
+    "date": "2026-12-02",
+    "page": "Homepage, mobile",
+    "performance": 80,
+    "accessibility": 100,
+    "best_practices": 100,
+    "seo": 100
+  },
+  "ai_search": [
+    {
+      "item": "Google Search Console: sitemap submitted, new pages requested",
+      "engine": "Google (Gemini, AI Overviews)",
+      "status": "Done",
+      "date": "2026-12-02"
+    },
+    {
+      "item": "IndexNow: Bing is told about every changed page automatically",
+      "engine": "Bing (ChatGPT, Copilot)",
+      "status": "Done",
+      "date": "2026-12-02"
+    },
+    {
+      "item": "Bing Webmaster Tools set up, with its AI Performance report",
+      "engine": "Bing (ChatGPT, Copilot)",
+      "status": "To do",
+      "note": "Needs a sign in from the Alares Chrome profile"
+    },
+    {
+      "item": "OpenAI's crawler (OAI-SearchBot) allowed and able to fetch the site",
+      "engine": "ChatGPT",
+      "status": "Done",
+      "date": "2026-12-08"
+    },
+    {
+      "item": "ChatGPT business listing verified",
+      "engine": "ChatGPT",
+      "status": "Done",
+      "note": "Insights show once ChatGPT has enough mentions"
+    },
+    {
+      "item": "Organization, local business and service structured data on every page",
+      "engine": "All",
+      "status": "Done"
+    },
+    {
+      "item": "LinkedIn, Facebook, Instagram and X linked from the site's structured data",
+      "engine": "All",
+      "status": "Done",
+      "date": "2026-12-03"
+    },
+    {
+      "item": "FAQ structured data (9 pages, 55 questions) and llms.txt",
+      "engine": "All",
+      "status": "Done",
+      "date": "2026-12-08"
+    },
+    {
+      "item": "Brave Search index (used by Claude) refreshed",
+      "engine": "Claude",
+      "status": "Waiting",
+      "note": "Brave still shows old pages with the Quincy address; it refreshes on its own schedule"
+    }
+  ],
+  "todo": [
+    {
+      "task": "Verify the Google Business Profile (public listing still shows Quincy, MA)",
+      "who": "Don",
+      "status": "To do"
+    },
+    {
+      "task": "Set up Bing Webmaster Tools and import from Search Console",
+      "who": "Nico",
+      "status": "To do"
+    },
+    {
+      "task": "Create careers@alaresllc.com in Microsoft 365 so applicants have a role address",
+      "who": "Don",
+      "status": "To do"
+    },
+    {
+      "task": "Update the SAM.gov physical address if Quincy is closed",
+      "who": "Don",
+      "status": "To do"
+    },
+    {
+      "task": "Use one description everywhere: LinkedIn About, X bio, ChatGPT listing",
+      "who": "Nico",
+      "status": "To do"
+    },
+    {
+      "task": "Ask partner firms and associations to link to the matching case study page",
+      "who": "Don",
+      "status": "To do"
+    }
+  ],
+  "log": [
+    [
+      "2026-12-10",
+      "Careers email fixed: careers@alaresengineering.com bounced (the domain has no email); the site now points to Don's address"
+    ],
+    [
+      "2026-12-10",
+      "Post: Five questions before you hire an A/E firm"
+    ],
+    [
+      "2026-12-08",
+      "House style: removed hyphens and em dashes across 67 pages"
+    ],
+    [
+      "2026-12-08",
+      "Post: A lab that only breathes outside air (Bedford Building 83)"
+    ],
+    [
+      "2026-12-08",
+      "Gemini cleanup: FAQ structured data, RSS feed, llms.txt, accessibility fixes"
+    ],
+    [
+      "2026-12-03",
+      "Post: The drawings are done. The job is not."
+    ],
+    [
+      "2026-12-03",
+      "Social profiles linked in the site's structured data"
+    ],
+    [
+      "2026-12-02",
+      "Three guides for searches the site had no page for: SDVOSB set aside contracts, hospital boiler replacement, sterilization steam"
+    ],
+    [
+      "2026-12-02",
+      "Sitemap resubmitted to Google; 9 pages requested for indexing; IndexNow set up for Bing"
+    ],
+    [
+      "2026-12-02",
+      "Faster images on phones; accessibility score 94 to 100"
+    ],
+    [
+      "2026-12-01",
+      "SEO rebuild merged: new Healthcare and VA Medical Centers pages, 11 new case studies, structured data, internal linking"
+    ]
+  ]
+}
