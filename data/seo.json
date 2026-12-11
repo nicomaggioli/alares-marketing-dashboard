@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-10",
+  "updated": "2026-12-11",
   "note": "Numbers come from Google Analytics 4, Google Search Console and PageSpeed Insights, pulled on the dates shown. Weeks run Friday to Thursday, matching the Friday report, which adds a row each week.",
   "weekly": [
     {
@@ -22,6 +22,17 @@
       "impressions": 1137,
       "clicks": 18,
       "position": 14.8
+    },
+    {
+      "week": "Dec 4 to Dec 10",
+      "start": "2026-12-04",
+      "visitors": 184,
+      "pageviews": 262,
+      "form_messages": 4,
+      "phone_email_taps": 0,
+      "impressions": 2242,
+      "clicks": 24,
+      "position": 14.4
     }
   ],
   "monthly": [
@@ -54,14 +65,13 @@
     }
   ],
   "since_launch": {
-    "through": "2026-12-03",
-    "visitors": 1487,
-    "pageviews": 2184,
-    "form_messages": 25,
+    "through": "2026-12-10",
+    "visitors": 1666,
+    "pageviews": 2446,
+    "form_messages": 29,
     "phone_email_taps": 7,
-    "impressions": 5420,
-    "clicks": 209,
-    "ai_assistant_visits": 7
+    "impressions": 7321,
+    "clicks": 229
   },
   "traffic_sources": {
     "through": "2026-12-01",
@@ -267,6 +277,10 @@
     }
   ],
   "log": [
+    [
+      "2026-12-10",
+      "Careers page: more space between the Send your resume button and the details below it"
+    ],
     [
       "2026-12-10",
       "Careers email fixed: careers@alaresengineering.com bounced (the domain has no email); the site now points to Don's address"
