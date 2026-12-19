@@ -8,7 +8,7 @@
 <script src="./support.js"></script>
 </head>
 <body>
-<a href="../content.html" style="position:fixed;left:12px;bottom:12px;z-index:9999;background:#0a0a0a;color:#fff;font:500 13px Inter,Arial,sans-serif;padding:8px 12px;text-decoration:none">&larr; Marketing dashboard</a>
+<a href="../content.html" style="position:fixed;left:12px;bottom:12px;z-index:9999;background:#0a0a0a;color:#fff;font:500 13px Inter,Arial,sans-serif;padding:8px 12px;text-decoration:none">Marketing dashboard</a>
 <x-dc>
 <helmet>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -79,19 +79,16 @@ a:hover{color:#0C6393;text-decoration:underline}
         <div ref="{{ post.setPreview }}" style="position:relative;width:352px;height:440px;box-shadow:0 12px 34px rgba(11,25,36,0.18);background:#0E74BB;overflow:hidden">
           {{ post.slideEl }}
         </div>
-          <!-- carousel arrows, outside the frame so they never cover the artwork -->
-          <sc-if value="{{ post.multi }}" hint-placeholder-val="{{ true }}">
-            <button onClick="{{ post.prev }}" style="position:absolute;left:-40px;top:50%;transform:translateY(-50%);width:30px;height:30px;border-radius:50%;border:none;background:#FFFFFF;color:#0E74BB;font-size:15px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(11,25,36,0.18)">‹</button>
-            <button onClick="{{ post.next }}" style="position:absolute;right:-40px;top:50%;transform:translateY(-50%);width:30px;height:30px;border-radius:50%;border:none;background:#FFFFFF;color:#0E74BB;font-size:15px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(11,25,36,0.18)">›</button>
-          </sc-if>
         </div>
         <!-- dots + counter -->
         <sc-if value="{{ post.multi }}" hint-placeholder-val="{{ true }}">
           <div style="display:flex;align-items:center;gap:7px;margin-top:16px">
+            <button onClick="{{ post.prev }}" style="border:none;background:none;padding:0 4px;font-family:Bahnschrift,'Barlow Semi Condensed',Arial,sans-serif;font-size:11px;font-weight:700;color:#0E74BB;cursor:pointer">Previous</button>
             <sc-for list="{{ post.dots }}" as="dot" hint-placeholder-count="3">
               <button onClick="{{ dot.onClick }}" style="{{ dot.style }}"></button>
             </sc-for>
             <span style="font-size:10px;color:#8A98A3;margin-left:6px">{{ post.counter }}</span>
+            <button onClick="{{ post.next }}" style="border:none;background:none;padding:0 4px;font-family:Bahnschrift,'Barlow Semi Condensed',Arial,sans-serif;font-size:11px;font-weight:700;color:#0E74BB;cursor:pointer">Next</button>
           </div>
         </sc-if>
       </sc-if>
@@ -118,7 +115,7 @@ a:hover{color:#0C6393;text-decoration:underline}
 
       <div style="display:flex;gap:10px;margin-top:22px">
         <button onClick="{{ post.copy }}" style="background:#0E74BB;color:#FFFFFF;border:none;padding:11px 18px;font-family:Bahnschrift,'Barlow Semi Condensed',Arial,sans-serif;font-size:12.5px;font-weight:700;letter-spacing:0.03em;cursor:pointer" style-hover="background:#0C6393">{{ post.copyLabel }}</button>
-        <a href="Brand%20Asset%20Builder.dc.html" style="border:1px solid #D8DFE4;color:#0E74BB;padding:11px 18px;font-size:12.5px;font-weight:700;letter-spacing:0.03em">Open asset builder →</a>
+        <a href="Brand%20Asset%20Builder.dc.html" style="border:1px solid #D8DFE4;color:#0E74BB;padding:11px 18px;font-size:12.5px;font-weight:700;letter-spacing:0.03em">Open asset builder</a>
       </div>
 
       <div style="margin-top:26px;border-top:1px solid #E4E9ED;padding-top:16px">
@@ -1367,7 +1364,7 @@ class Component extends DCLogic {
     const modeName={plate:'Photo + plate',split:'Split stack',stat:'Stat card',quote:'Quote card',flat:'Flat blue',topband:'Top band',corner:'Corner tab',siderail:'Side rail',framed:'Framed',bordered:'Bordered'};
     const post = {
       pillar:d.pillar, title:d.title, isSocial:true,
-      copy:()=>this.copy(), copyLabel: this.state.copied ? '✓ Copied' : 'Copy caption / share text',
+      copy:()=>this.copy(), copyLabel: this.state.copied ? 'Copied' : 'Copy caption / share text',
       hasTags: !!(d.tags&&d.tags.length), tagLine: d.tags?d.tags.join('  '):'', caption:d.caption,
       previewLabel:'Instagram · LinkedIn · X  ·  4:5',
       setPreview:this.setPreview,
@@ -1381,7 +1378,7 @@ class Component extends DCLogic {
       bodyLabel:'Caption / share text',
       slideSummary:len+(len>1?' slides':' slide'),
       dl:()=>this.downloadCurrent(), dlAll:()=>this.downloadAll(),
-      dlLabel:this.state.dling?'Preparing…':'↓ Download this slide',
+      dlLabel:this.state.dling?'Preparing…':'Download this slide',
       dlAllLabel:this.state.dling?'Zipping…':'Download all '+len+' (.zip)',
       dlStyle:{ background:'#0E74BB',color:'#FFFFFF',border:'none',padding:'11px 18px',fontFamily:"Bahnschrift,'Barlow Semi Condensed',Arial,sans-serif",fontSize:'12.5px',fontWeight:700,letterSpacing:'0.03em',cursor:this.state.dling?'default':'pointer',opacity:this.state.dling?0.7:1,whiteSpace:'nowrap' },
       canUpscale: !!(s&&s.img),
@@ -1415,11 +1412,11 @@ class Component extends DCLogic {
       blogCardEl:this.renderBlogCard(d),
       blogTitle:d.title, blogKicker:d.pillar, blogExcerpt:d.excerpt||d.caption, blogRead:d.read||'3 min read',
       dlBlog:()=>this.downloadBlog(),
-      dlBlogLabel:this.state.dlingBlog?'Preparing…':'↓ Download link card',
+      dlBlogLabel:this.state.dlingBlog?'Preparing…':'Download link card',
       setXRef:this.setXRef,
       xCardEl:this.renderXCard(d),
       dlX:()=>this.downloadX(),
-      dlXLabel:this.state.dlingX?'Preparing…':'↓ Download X card',
+      dlXLabel:this.state.dlingX?'Preparing…':'Download X card',
       dlXStyle:{ background:'#0E74BB',color:'#FFFFFF',border:'none',padding:'11px 18px',fontFamily:"Bahnschrift,'Barlow Semi Condensed',Arial,sans-serif",fontSize:'12.5px',fontWeight:700,letterSpacing:'0.03em',cursor:this.state.dlingX?'default':'pointer',opacity:this.state.dlingX?0.7:1,whiteSpace:'nowrap' },
       dlBlogStyle:{ background:'#0E74BB',color:'#FFFFFF',border:'none',padding:'11px 18px',fontFamily:"Bahnschrift,'Barlow Semi Condensed',Arial,sans-serif",fontSize:'12.5px',fontWeight:700,letterSpacing:'0.03em',cursor:this.state.dlingBlog?'default':'pointer',opacity:this.state.dlingBlog?0.7:1,whiteSpace:'nowrap' }
     };
