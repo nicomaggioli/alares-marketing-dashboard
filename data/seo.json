@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-18",
+  "updated": "2026-12-25",
   "note": "Numbers come from Google Analytics 4, Google Search Console and PageSpeed Insights, pulled on the dates shown. Weeks run Friday to Thursday, matching the Friday report, which adds a row each week.",
   "weekly": [
     {
@@ -44,6 +44,18 @@
       "impressions": 1410,
       "clicks": 21,
       "position": 13.6
+    },
+    {
+      "week": "Dec 18 to Dec 24",
+      "start": "2026-12-18",
+      "visitors": 205,
+      "pageviews": 323,
+      "form_messages": 5,
+      "phone_email_taps": 0,
+      "impressions": 1151,
+      "clicks": 16,
+      "position": 9.9,
+      "note": "Christmas week. From this week, visitors and page views count only the live site, not our own test copies."
     }
   ],
   "monthly": [
@@ -76,13 +88,13 @@
     }
   ],
   "since_launch": {
-    "through": "2026-12-17",
-    "visitors": 1893,
-    "pageviews": 2771,
-    "form_messages": 35,
+    "through": "2026-12-24",
+    "visitors": 2078,
+    "pageviews": 3011,
+    "form_messages": 40,
     "phone_email_taps": 7,
-    "impressions": 9078,
-    "clicks": 250
+    "impressions": 10229,
+    "clicks": 266
   },
   "traffic_sources": {
     "through": "2026-12-01",
@@ -288,6 +300,26 @@
     }
   ],
   "log": [
+    [
+      "2026-12-24",
+      "New blog article: We reviewed Santa's workshop"
+    ],
+    [
+      "2026-12-23",
+      "Detailed clinic floor plan and elevation drawings; the homepage film now plays on iPhones in Low Power Mode"
+    ],
+    [
+      "2026-12-22",
+      "Full review of the site: facts checked against project records, sharper photos with corrected labels, wording, phone and print layouts, rebuilt capability statement"
+    ],
+    [
+      "2026-12-22",
+      "New project article: the modular MRI and CT building at the Stockton VA"
+    ],
+    [
+      "2026-12-21",
+      "Site redesign went live, with a new homepage film and pages opened up to private sector clients"
+    ],
     [
       "2026-12-17",
       "New blog article: why hospital pharmacies need both positive and negative pressure rooms (USP 797 and 800)"
